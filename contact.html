@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d1f3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ston&#39;s Media – Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">STON&#39;S <span>MEDIA</span></a>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="bookings.html">Bookings</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <section>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <p class="section-sub">We'd love to hear from you</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h3>Phone</h3>
+        <a href="tel:+254706710857">0706 710 857</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">✉️</div>
+        <h3>Email</h3>
+        <a href="mailto:bichagew@gmail.com">bichagew@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📅</div>
+        <h3>Established</h3>
+        <p>2024</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h3>Working Hours</h3>
+        <p>Mon – Sun: 7am – 9pm</p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="booking-form">
+      <h3 style="margin-bottom:1.5rem; font-size:1.3rem;">Send Us a Message</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe" id="c-name" />
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="you@example.com" id="c-email" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="What's this about?" id="c-subject" />
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Write your message here..." id="c-message"></textarea>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%" onclick="submitContact()">Send Message</button>
+
+      <div class="success-msg" id="contact-success">
+        ✅ Message sent! We'll get back to you soon.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 <span>Ston&#39;s Media</span>. All rights reserved. | 📞 0706710857 | ✉️ bichagew@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

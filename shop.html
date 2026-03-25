@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d1f3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ston&#39;s Media – Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">STON&#39;S <span>MEDIA</span></a>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="bookings.html">Bookings</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <button class="cart-btn" onclick="toggleCart()" id="cart-toggle">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="modal-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty</p>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong id="cart-total">KES 0</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="checkoutCart()">Proceed to Checkout</button>
+      <button class="btn" style="width:100%; margin-top:0.5rem; background:rgba(255,255,255,0.05); color:var(--gray);" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="section-title">Ston&#39;s Media <span>Merch</span></h2>
+    <p class="section-sub">Rep the brand — pay with
+      <svg width="22" height="22" viewBox="0 0 100 100" style="vertical-align:middle; margin: 0 4px;" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="50" fill="#60BB46"/><text x="50" y="62" text-anchor="middle" font-size="28" font-weight="bold" fill="white" font-family="Arial">M</text></svg>
+      M-Pesa or
+      <svg width="38" height="22" viewBox="0 0 750 471" style="vertical-align:middle; margin: 0 4px;" xmlns="http://www.w3.org/2000/svg"><rect width="750" height="471" rx="40" fill="#1A1F71"/><text x="375" y="320" text-anchor="middle" font-size="260" font-weight="900" fill="#FFFFFF" font-family="Arial">VISA</text></svg>
+      Visa
+    </p>
+
+    <div class="shop-grid">
+
+      <div class="product-card">
+        <div class="product-img">👕</div>
+        <div class="product-info">
+          <h3>Ston&#39;s Media T-Shirt</h3>
+          <div class="price">KES 1,500</div>
+          <div class="product-btns">
+            <button class="btn btn-outline-sm" onclick="addToCart('Stons Media T-Shirt', 1500, '👕')">+ Cart</button>
+            <button class="btn btn-primary" onclick="openPayment('Stons Media T-Shirt', 1500)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+      <div class="product-card">
+        <img src="ston black.jpeg" alt="Ston Hoodie" style="width:100%; height:200px; object-fit:cover; display:block;" />
+        <div class="product-info">
+          <h3>Ston&#39;s Hoodie</h3>
+          <div class="price">KES 2,800</div>
+          <div class="product-btns">
+            <button class="btn btn-outline-sm" onclick="addToCart('Stons Hoodie', 2800, '🧥')">+ Cart</button>
+            <button class="btn btn-primary" onclick="openPayment('Stons Hoodie', 2800)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">⌚</div>
+        <div class="product-info">
+          <h3>Ston&#39;s Wristband</h3>
+          <div class="price">KES 350</div>
+          <div class="product-btns">
+            <button class="btn btn-outline-sm" onclick="addToCart('Stons Wristband', 350, '⌚')">+ Cart</button>
+            <button class="btn btn-primary" onclick="openPayment('Stons Wristband', 350)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closePayment()">✕</button>
+      <h2>Pay for <span id="modal-product-name" style="color:var(--accent)"></span></h2>
+      <p style="color:var(--gray); margin-bottom:1.5rem;">Total: <strong style="color:var(--light)" id="modal-price"></strong></p>
+
+      <div class="payment-tabs">
+        <button class="tab-btn active" onclick="switchTab('mpesa')">
+          <svg width="22" height="22" viewBox="0 0 100 100" style="vertical-align:middle; margin-right:6px;" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="50" fill="#60BB46"/>
+            <text x="50" y="62" text-anchor="middle" font-size="28" font-weight="bold" fill="white" font-family="Arial">M</text>
+          </svg>
+          M-Pesa
+        </button>
+        <button class="tab-btn" onclick="switchTab('visa')">
+          <svg width="38" height="22" viewBox="0 0 750 471" style="vertical-align:middle; margin-right:4px;" xmlns="http://www.w3.org/2000/svg">
+            <rect width="750" height="471" rx="40" fill="#1A1F71"/>
+            <text x="375" y="320" text-anchor="middle" font-size="260" font-weight="900" fill="#FFFFFF" font-family="Arial" letter-spacing="-10">VISA</text>
+          </svg>
+          Visa
+        </button>
+      </div>
+
+      <!-- M-Pesa Form -->
+      <div class="payment-form active" id="mpesa-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>M-Pesa Phone Number</label>
+          <input type="tel" id="mpesa-phone" placeholder="07XXXXXXXX" maxlength="10" />
+        </div>
+        <p style="color:var(--gray); font-size:0.85rem; margin-bottom:1rem;">
+          You will receive an STK push on your phone to complete payment.
+        </p>
+        <button class="btn btn-primary" style="width:100%" onclick="submitPayment()">Pay via M-Pesa</button>
+      </div>
+
+      <!-- Visa Form -->
+      <div class="payment-form" id="visa-form">
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Expiry Date</label>
+            <input type="text" placeholder="MM/YY" maxlength="5" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="123" maxlength="3" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="submitPayment()">Pay with Visa</button>
+      </div>
+
+      <div class="success-msg" id="pay-success">
+        ✅ Payment submitted! We'll confirm your order shortly.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 <span>Ston&#39;s Media</span>. All rights reserved. | 📞 0706710857 | ✉️ bichagew@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

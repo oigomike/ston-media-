@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d1f3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ston&#39;s Media – Bookings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">STON&#39;S <span>MEDIA</span></a>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="bookings.html" class="active">Bookings</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <section>
+    <h2 class="section-title">Book a <span>Service</span></h2>
+    <p class="section-sub">Fill in the form below and we'll get back to you within 24 hours</p>
+
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John" id="fname" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Doe" id="lname" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="07XXXXXXXX" id="phone" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" id="email" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Service Type</label>
+        <select id="service">
+          <option value="">-- Select a service --</option>
+          <option value="live-stream">🎥 Live Stream</option>
+          <option value="funeral">🕊️ Funeral Coverage</option>
+          <option value="wedding">💍 Wedding</option>
+          <option value="drone">🚁 Drone Service</option>
+          <option value="commercial">🏢 Commercial</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" id="event-date" />
+        </div>
+        <div class="form-group">
+          <label>Event Time</label>
+          <input type="time" id="event-time" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Event Location</label>
+        <input type="text" placeholder="City, Venue or Address" id="location" />
+      </div>
+
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea rows="4" placeholder="Tell us more about your event..." id="notes"></textarea>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; font-size:1.1rem;" onclick="submitBooking()">
+        Submit Booking Request
+      </button>
+
+      <div class="success-msg" id="booking-success">
+        ✅ Booking request sent! We'll contact you within 24 hours to confirm.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 <span>Ston&#39;s Media</span>. All rights reserved. | 📞 0706710857 | ✉️ bichagew@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d1f3c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ston&#39;s Media – Packages</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pkg-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .pkg-tab {
+      padding: 0.7rem 2rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--gray);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pkg-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .pkg-section { display: none; }
+    .pkg-section.active { display: block; }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pkg-card {
+      background: var(--dark);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pkg-card.bronze  { border-top: 4px solid #cd7f32; }
+    .pkg-card.silver  { border-top: 4px solid #a8a9ad; }
+    .pkg-card.gold    { border-top: 4px solid #ffd700; }
+    .pkg-card.executive { border-top: 4px solid #c8601a; }
+    .pkg-card.funeral { border-top: 4px solid #6c757d; }
+
+    .pkg-header {
+      padding: 1.5rem 1.5rem 1rem;
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .bronze  .pkg-badge { background: rgba(205,127,50,0.2);  color: #cd7f32; }
+    .silver  .pkg-badge { background: rgba(168,169,173,0.2); color: #a8a9ad; }
+    .gold    .pkg-badge { background: rgba(255,215,0,0.2);   color: #ffd700; }
+    .executive .pkg-badge { background: rgba(200,96,26,0.2); color: var(--primary); }
+    .funeral .pkg-badge { background: rgba(108,117,125,0.2); color: #adb5bd; }
+
+    .pkg-header h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .pkg-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .pkg-price small {
+      font-size: 0.85rem;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    .pkg-deposit {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-top: 0.2rem;
+    }
+
+    .pkg-features {
+      padding: 0 1.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .pkg-features ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .pkg-features ul li {
+      padding: 0.4rem 0;
+      color: #ccc;
+      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .pkg-features ul li::before {
+      content: '✓';
+      color: #4caf50;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .funeral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">STON&#39;S <span>MEDIA</span></a>
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="packages.html" class="active">Packages</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="bookings.html">Bookings</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <section>
+    <h2 class="section-title">Our <span>Packages</span></h2>
+    <p class="section-sub">Choose the perfect package for your event</p>
+
+    <div class="pkg-tabs">
+      <button class="pkg-tab active" onclick="switchPkg('wedding', this)">💍 Wedding Packages</button>
+      <button class="pkg-tab" onclick="switchPkg('funeral', this)">🕊️ Funeral Packages</button>
+    </div>
+
+    <!-- WEDDING PACKAGES -->
+    <div class="pkg-section active" id="pkg-wedding">
+      <div class="pkg-grid">
+
+        <!-- BRONZE -->
+        <div class="pkg-card bronze">
+          <div class="pkg-header">
+            <div class="pkg-badge">Bronze</div>
+            <h3>Bronze Package</h3>
+            <div class="pkg-price">KES 45,000 <small>/ event</small></div>
+            <div class="pkg-deposit">Deposit: KES 40,000</div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>1 Photo Camera</li>
+              <li>1 Video Camera</li>
+              <li>1 Album of 200 Photos</li>
+              <li>1 A3 Board Mount</li>
+              <li>1 A4 Board Mount</li>
+              <li>200 Edited Soft Copies</li>
+              <li>200 Raw Images</li>
+              <li>Photos & Videos on Flash Disk</li>
+            </ul>
+            <a href="bookings.html?pkg=wedding-bronze" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- SILVER -->
+        <div class="pkg-card silver">
+          <div class="pkg-header">
+            <div class="pkg-badge">Silver</div>
+            <h3>Silver Package</h3>
+            <div class="pkg-price">KES 60,000 <small>/ event</small></div>
+            <div class="pkg-deposit">Deposit: KES 50,000</div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>1 Photo Camera</li>
+              <li>2 Video Cameras</li>
+              <li>1 Album of 200 Photos</li>
+              <li>1 A3 Board Mount</li>
+              <li>1 A4 Board Mount</li>
+              <li>250 Edited Soft Copies</li>
+              <li>400 Raw Images</li>
+              <li>Photos & Videos on Flash Disk</li>
+            </ul>
+            <a href="bookings.html?pkg=wedding-silver" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- GOLD -->
+        <div class="pkg-card gold">
+          <div class="pkg-header">
+            <div class="pkg-badge">Gold</div>
+            <h3>Gold Package</h3>
+            <div class="pkg-price">KES 100,000 <small>/ event</small></div>
+            <div class="pkg-deposit">Deposit: KES 85,000</div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>2 Photo Cameras</li>
+              <li>2 Video Cameras</li>
+              <li>1 Album of 500 Photos</li>
+              <li>1 A3 Board Mount</li>
+              <li>2 A4 Board Mounts</li>
+              <li>300 Edited Soft Copies</li>
+              <li>500 Raw Images</li>
+              <li>Photos & Videos on Flash Disk</li>
+            </ul>
+            <a href="bookings.html?pkg=wedding-gold" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE -->
+        <div class="pkg-card executive">
+          <div class="pkg-header">
+            <div class="pkg-badge">Executive</div>
+            <h3>Executive Package</h3>
+            <div class="pkg-price">KES 150,000 <small>/ event</small></div>
+            <div class="pkg-deposit">Deposit: KES 130,000</div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>3 Photo Cameras</li>
+              <li>3 Video Cameras</li>
+              <li>1 Album of 500 Photos</li>
+              <li>2 A3 Board Mounts</li>
+              <li>2 A4 Board Mounts</li>
+              <li>300 Edited Soft Copies</li>
+              <li>600 Raw Images</li>
+              <li>1 Photo Book</li>
+              <li>1 Signatory Board</li>
+              <li>Bridal Shower Coverage</li>
+              <li>Photos & Videos on Flash Disk</li>
+            </ul>
+            <a href="bookings.html?pkg=wedding-executive" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FUNERAL PACKAGES -->
+    <div class="pkg-section" id="pkg-funeral">
+      <div class="funeral-grid">
+
+        <!-- BASIC -->
+        <div class="pkg-card funeral">
+          <div class="pkg-header">
+            <div class="pkg-badge">Basic</div>
+            <h3>Basic Coverage</h3>
+            <div class="pkg-price">KES 10,000 <small>/ event</small></div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>Live Stream + Online Upload Link</li>
+            </ul>
+            <a href="bookings.html?pkg=funeral-basic" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- STANDARD -->
+        <div class="pkg-card funeral">
+          <div class="pkg-header">
+            <div class="pkg-badge">Standard</div>
+            <h3>Standard Package</h3>
+            <div class="pkg-price">KES 25,000 <small>/ event</small></div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>1 Video Camera (KES 15,000)</li>
+              <li>1 Photo Camera (KES 10,000)</li>
+              <li>100 Photo Album</li>
+              <li>1 A3 Board Mount</li>
+              <li>Flash Disk</li>
+              <li>Online Upload Link</li>
+            </ul>
+            <a href="bookings.html?pkg=funeral-standard" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="pkg-card funeral">
+          <div class="pkg-header">
+            <div class="pkg-badge">Premium</div>
+            <h3>Premium Package</h3>
+            <div class="pkg-price">KES 35,000 <small>/ event</small></div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>1 Video Camera (KES 15,000)</li>
+              <li>1 Photo Camera (KES 10,000)</li>
+              <li>Drone (KES 10,000)</li>
+              <li>100 Photo Album</li>
+              <li>1 A3 Board Mount</li>
+              <li>Flash Disk</li>
+              <li>Online Upload Link</li>
+            </ul>
+            <a href="bookings.html?pkg=funeral-premium" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+        <!-- ELITE -->
+        <div class="pkg-card funeral">
+          <div class="pkg-header">
+            <div class="pkg-badge">Elite</div>
+            <h3>Elite Package</h3>
+            <div class="pkg-price">KES 45,000 <small>/ event</small></div>
+          </div>
+          <div class="pkg-features">
+            <ul>
+              <li>1 Video Camera (KES 15,000)</li>
+              <li>1 Photo Camera (KES 10,000)</li>
+              <li>Drone (KES 10,000)</li>
+              <li>Live Stream (KES 10,000)</li>
+              <li>100 Photo Album</li>
+              <li>2 A3 Board Mounts</li>
+              <li>Flash Disk</li>
+              <li>Online Upload Link</li>
+            </ul>
+            <a href="bookings.html?pkg=funeral-elite" class="btn btn-primary" style="width:100%; text-align:center;">Book This Package</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>&copy; 2024 <span>Ston&#39;s Media</span>. All rights reserved. | 📞 0706710857 | ✉️ bichagew@gmail.com</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function switchPkg(type, btn) {
+      document.querySelectorAll('.pkg-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.pkg-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('pkg-' + type).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Auto-select tab from URL hash e.g. packages.html#funeral
+    const hash = location.hash.replace('#', '');
+    if (hash === 'funeral') {
+      switchPkg('funeral', document.querySelectorAll('.pkg-tab')[1]);
+    }
+  </script>
+</body>
+</html>
